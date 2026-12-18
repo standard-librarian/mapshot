@@ -33,7 +33,7 @@ Every image below was rendered directly by `mapshot` using a real GPS loop expor
 <table>
   <tr>
     <td width="50%">
-      <img src="assets/demo-osm.png" alt="OpenStreetMap route render with casual avatar and frosted stats HUD" width="100%" />
+      <img src="assets/demo-osm.jpg" alt="OpenStreetMap route render with casual avatar and frosted stats HUD" width="100%" />
       <p align="center"><strong>OpenStreetMap (<code>--style osm</code>)</strong><br/>Live map tiles + circular avatar badge + frosted HUD</p>
     </td>
     <td width="50%">
