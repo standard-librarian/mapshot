@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" width="1080" height="360" role="img" aria-label="mapshot composable rendering pipeline">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#101A2F"/>
+    </linearGradient>
+    <linearGradient id="skyOrange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+    <style>
+      .title { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #F8FAFC; }
+      .sub { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94A3B8; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #38BDF8; }
+      .pill { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #E2E8F0; }
+      .label { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #64748B; letter-spacing: 1.2px; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="360" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="36" y="40" class="label">MAPSHOT COMPOSABLE RENDERING ENGINE</text>
+  <rect x="820" y="22" width="224" height="24" rx="12" fill="#0F2937" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="932" y="38" text-anchor="middle" class="mono">AUTO-FIT • TILE CACHE • OFFLINE</text>
+
+  <!-- Left column: Composable Inputs -->
+  <rect x="36" y="68" width="236" height="106" rx="12" fill="#111C33" stroke="#1E3A5F"/>
+  <rect x="36" y="68" width="236" height="4" rx="2" fill="#22D3EE"/>
+  <text x="54" y="96" class="title">Route Stream</text>
+  <text x="54" y="115" class="sub">stdin or file (route.json / GeoJSON)</text>
+  <rect x="54" y="128" width="200" height="30" rx="6" fill="#091224" stroke="#1E3A5F"/>
+  <text x="64" y="147" class="mono">geotrack export |</text>
+
+  <rect x="36" y="190" width="236" height="106" rx="12" fill="#111C33" stroke="#1E3A5F"/>
+  <rect x="36" y="190" width="236" height="4" rx="2" fill="#10B981"/>
+  <text x="54" y="218" class="title">Avatar Overlay</text>
+  <text x="54" y="237" class="sub">PNG / JPEG or wardrobe manifest</text>
+  <rect x="54" y="250" width="200" height="30" rx="6" fill="#091224" stroke="#115E59"/>
+  <text x="64" y="269" class="mono" style="fill:#34D399;">$(wardrobe export casual)</text>
+
+  <!-- Arrows into Center Engine -->
+  <path d="M 272 121 L 328 158" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M 272 243 L 328 206" stroke="#38BDF8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Center: Mapshot Core -->
+  <rect x="336" y="68" width="388" height="228" rx="14" fill="#131F38" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="336" y="68" width="388" height="4" rx="2" fill="url(#skyOrange)"/>
+  <text x="358" y="100" class="title">mapshot Render Pipeline</text>
+  <text x="358" y="119" class="sub">Pure Go (zero CGO) Web Mercator compositor</text>
+
+  <g transform="translate(358, 134)">
+    <rect width="166" height="64" rx="8" fill="#0B1326" stroke="#1E3A5F"/>
+    <text x="12" y="22" class="pill" style="fill:#38BDF8;">1. Tile Fetcher</text>
+    <text x="12" y="40" class="sub" style="font-size:10.5px;">OSM • Dark • Light</text>
+    <text x="12" y="54" class="sub" style="font-size:10.5px;">Voyager • Offline Grid</text>
+  </g>
+  <g transform="translate(538, 134)">
+    <rect width="166" height="64" rx="8" fill="#0B1326" stroke="#1E3A5F"/>
+    <text x="12" y="22" class="pill" style="fill:#38BDF8;">2. Local Disk Cache</text>
+    <text x="12" y="40" class="sub" style="font-size:10.5px;">~/.cache/mapshot/tiles</text>
+    <text x="12" y="54" class="sub" style="font-size:10.5px;">TTL + offline fallback</text>
+  </g>
+  <g transform="translate(358, 212)">
+    <rect width="166" height="64" rx="8" fill="#0B1326" stroke="#1E3A5F"/>
+    <text x="12" y="22" class="pill" style="fill:#FDBA74;">3. Route Styling</text>
+    <text x="12" y="40" class="sub" style="font-size:10.5px;">Auto-fit zoom &amp; pad</text>
+    <text x="12" y="54" class="sub" style="font-size:10.5px;">Glow polyline &amp; pins</text>
+  </g>
+  <g transform="translate(538, 212)">
+    <rect width="166" height="64" rx="8" fill="#0B1326" stroke="#1E3A5F"/>
+    <text x="12" y="22" class="pill" style="fill:#FDBA74;">4. HUD &amp; Badges</text>
+    <text x="12" y="40" class="sub" style="font-size:10.5px;">Frosted glass stats</text>
+    <text x="12" y="54" class="sub" style="font-size:10.5px;">Circular avatar badge</text>
+  </g>
+
+  <!-- Arrow out to Formats -->
+  <line x1="724" y1="182" x2="770" y2="182" stroke="#F97316" stroke-width="2.2" marker-end="url(#arrOrg)"/>
+
+  <!-- Right column: Multi-format Output -->
+  <rect x="778" y="68" width="266" height="228" rx="12" fill="#171625" stroke="#9A3412" stroke-width="1.3"/>
+  <rect x="778" y="68" width="266" height="4" rx="2" fill="#F97316"/>
+  <text x="798" y="98" class="title">Multi-Format Output</text>
+  <text x="798" y="116" class="sub">File (-o) or binary stdout</text>
+
+  <g transform="translate(796, 132)">
+    <rect width="230" height="32" rx="7" fill="#0B0F1E" stroke="#431407"/>
+    <text x="12" y="20" class="pill" style="fill:#FDBA74;">PNG</text>
+    <text x="64" y="20" class="sub" style="font-size:11px;">High-res raster map</text>
+  </g>
+  <g transform="translate(796, 172)">
+    <rect width="230" height="32" rx="7" fill="#0B0F1E" stroke="#431407"/>
+    <text x="12" y="20" class="pill" style="fill:#FDBA74;">SVG</text>
+    <text x="64" y="20" class="sub" style="font-size:11px;">Standalone crisp vector</text>
+  </g>
+  <g transform="translate(796, 212)">
+    <rect width="230" height="32" rx="7" fill="#0B0F1E" stroke="#431407"/>
+    <text x="12" y="20" class="pill" style="fill:#FDBA74;">GIF</text>
+    <text x="64" y="20" class="sub" style="font-size:11px;">Pure-Go route replay</text>
+  </g>
+  <g transform="translate(796, 252)">
+    <rect width="230" height="32" rx="7" fill="#0B0F1E" stroke="#431407"/>
+    <text x="12" y="20" class="pill" style="fill:#FDBA74;">MP4</text>
+    <text x="64" y="20" class="sub" style="font-size:11px;">H.264 video via ffmpeg</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="36" y="312" width="1008" height="30" rx="8" fill="#070D19" stroke="#1E293B"/>
+  <text x="54" y="331" class="mono">$ mapshot render route.json --style dark --format gif --frames 24 --avatar $(wardrobe export runner) -o replay.gif</text>
+</svg>
