@@ -1,0 +1,55 @@
+version: 2
+
+project_name: mapshot
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: mapshot
+    main: ./cmd/mapshot
+    binary: mapshot
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X github.com/standard-librarian/mapshot/internal/cli.Version={{.Version}} -X github.com/standard-librarian/mapshot/internal/cli.Commit={{.ShortCommit}} -X github.com/standard-librarian/mapshot/internal/cli.Date={{.Date}}
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+brews:
+  - name: mapshot
+    repository:
+      owner: standard-librarian
+      name: homebrew-tap
+    homepage: https://github.com/standard-librarian/mapshot
+    description: "Composable CLI map & GPS route renderer (PNG, SVG, animated GIF/MP4) with local tile caching and avatar overlays"
+    license: MIT
+    install: |
+      bin.install "mapshot"
+    test: |
+      system "#{bin}/mapshot", "version"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
